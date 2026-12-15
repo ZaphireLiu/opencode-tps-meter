@@ -307,7 +307,7 @@ upstream https://github.com/ChiR24/opencode-tps-meter.git    # 上游
 - 必须指向 `dist/`，不能指向仓库根目录
 - `dist/` 与 `node_modules/` 都被 `.gitignore` 忽略
 - 修改源码后必须 `bun run build`，重新打开 TUI 生效
-- 版本号仍是 `0.4.2`，没有跟随本地提交
+- 版本号只随发布变化，不跟随本地提交；当前 `0.4.2-fork.2`
 - Bun 位于 `~/.bun/bin/bun`，并用 `~/.bun/bin/bunx` 软链供构建脚本调用
 
 ---
@@ -332,12 +332,20 @@ upstream https://github.com/ChiR24/opencode-tps-meter.git    # 上游
 - 插件 id 保持 `opencode-tps-meter`，作为上游的 drop-in 替代
 - 保留 MIT 许可，`LICENSE` 同时标注上游与 fork 版权
 
+已有发布：
+
+| 版本 | 上游基线 | 相对上一版的变化 |
+| --- | --- | --- |
+| `0.4.2-fork.1` | `a6e050d`（v0.4.2） | 首个 fork 发布：流式只显示 TPS，结算不再显示 TPS 与 avg |
+| `0.4.2-fork.2` | `d3d91ff` | 同步上游 `#17`：侧边栏在 linger 窗口后移除已结束的子代理 |
+
+
 ### 9.2 用户安装
 
 方式一：Git package（推荐，需要访问 GitHub）
 
 ```bash
-opencode plugin add "git+https://github.com/ZaphireLiu/opencode-tps-meter.git#release-v0.4.2-fork.1"
+opencode plugin add "git+https://github.com/ZaphireLiu/opencode-tps-meter.git#release-v0.4.2-fork.2"
 ```
 
 - `release-vX` 分支由 workflow 自动创建，包含构建好的 `dist/`

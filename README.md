@@ -75,7 +75,7 @@ This fork is distributed through **GitHub Releases**, not npm. Releases are vers
 ### Git package (recommended)
 
 ```bash
-opencode plugin add "git+https://github.com/ZaphireLiu/opencode-tps-meter.git#release-v0.4.2-fork.1"
+opencode plugin add "git+https://github.com/ZaphireLiu/opencode-tps-meter.git#release-v0.4.2-fork.2"
 ```
 
 - `release-vX` branches are created by the release workflow and contain the built `dist/`,
@@ -90,7 +90,7 @@ If you prefer to edit configuration by hand, add this to `~/.config/opencode/ope
 ```jsonc
 "plugins": [
   {
-    "package": "git+https://github.com/ZaphireLiu/opencode-tps-meter.git#release-v0.4.2-fork.1",
+    "package": "git+https://github.com/ZaphireLiu/opencode-tps-meter.git#release-v0.4.2-fork.2",
     "options": { "showTtft": true }
   }
 ]
