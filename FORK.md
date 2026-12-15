@@ -17,9 +17,9 @@
 | 上游仓库 | `https://github.com/ChiR24/opencode-tps-meter` |
 | 本 fork | `https://github.com/ZaphireLiu/opencode-tps-meter` |
 | 基线 tag | `v0.4.2` |
-| 基线 commit | `a6e050d` |
+| 基线 commit | `d3d91ff`（含上游 `#17` 侧边栏子代理过期修复） |
 | 本地工作分支 | `feat/stream-only-tps` |
-| 本地提交 | 以 `git log --oneline a6e050d..HEAD` 为准 |
+| 本地提交 | 以 `git log --oneline d3d91ff..HEAD` 为准 |
 
 分支约定：
 
@@ -189,8 +189,9 @@ rebase 后如果上游新增了 footer 断言，通常两种处理：
 ```bash
 cd ~/Workshop/opencode-tps-meter
 
-# 1. 拉上游
-git fetch upstream
+# 1. 拉上游（本机 github.com:443 不通，HTTPS remote 会失败；走 SSH）
+git fetch git@github.com:ChiR24/opencode-tps-meter.git \
+  'refs/heads/*:refs/remotes/upstream/*' --prune
 
 # 2. 变基到上游
 git rebase upstream/main
